@@ -1,65 +1,84 @@
-# PowerShell Folder Size Viewer (lss) - Otomatik Kurulum Scripti
+# PowerShell Profiline eklenecek fonksiyon
+# Kullanım: lss (list with sizes)
 
-Write-Host "`n========================================" -ForegroundColor Cyan
-Write-Host "PowerShell Folder Size Viewer (lss)" -ForegroundColor Cyan
-Write-Host "========================================`n" -ForegroundColor Cyan
-
-# Profil dosyasının var olup olmadığını kontrol et
-if (-not (Test-Path $PROFILE)) {
-    Write-Host "Profil dosyası bulunamadı, oluşturuluyor..." -ForegroundColor Yellow
-    New-Item -Path $PROFILE -ItemType File -Force | Out-Null
-}
-
-# lss fonksiyonunu indir
-Write-Host "lss fonksiyonu indiriliyor..." -ForegroundColor Yellow
-$lssContent = (New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/KULLANICI_ADINIZ/powershell-lss/main/lss.ps1')
-
-# Mevcut profil içeriğini oku
-$profileContent = Get-Content $PROFILE -Raw -ErrorAction SilentlyContinue
-
-# lss fonksiyonu zaten yüklü mü kontrol et
-if ($profileContent -match "function lss") {
-    Write-Host "`nlss fonksiyonu zaten yüklü!" -ForegroundColor Green
-    $response = Read-Host "`nGüncellemek ister misiniz? (E/H)"
+function lss {
+    param(
+        [string]$Path = ".",
+        [switch]$All  # -All parametresi gizli dosyaları da gösterir
+    )
     
-    if ($response -eq "E" -or $response -eq "e") {
-        # Eski lss fonksiyonunu kaldır
-        $profileContent = $profileContent -replace "(?ms)# PowerShell Profiline.*?^}", ""
-        $profileContent = $profileContent.Trim()
-        
-        # Yeni fonksiyonu ekle
-        $newContent = $profileContent + "`n`n" + $lssContent
-        Set-Content -Path $PROFILE -Value $newContent
-        
-        Write-Host "`n✓ lss fonksiyonu güncellendi!" -ForegroundColor Green
+    function Get-FolderSize {
+        param($Path, $IncludeHidden)
+        if ($IncludeHidden) {
+            $size = (Get-ChildItem -Path $Path -Recurse -File -Force -ErrorAction SilentlyContinue | 
+                     Measure-Object -Property Length -Sum).Sum
+        }
+        else {
+            $size = (Get-ChildItem -Path $Path -Recurse -File -ErrorAction SilentlyContinue | 
+                     Measure-Object -Property Length -Sum).Sum
+        }
+        if ($null -eq $size) { $size = 0 }
+        return $size
+    }
+
+    function Format-Size {
+        param($Bytes)
+        if ($Bytes -ge 1GB) {
+            return "{0:N2} GB" -f ($Bytes / 1GB)
+        }
+        elseif ($Bytes -ge 1MB) {
+            return "{0:N2} MB" -f ($Bytes / 1MB)
+        }
+        elseif ($Bytes -ge 1KB) {
+            return "{0:N2} KB" -f ($Bytes / 1KB)
+        }
+        else {
+            return "{0} Bytes" -f $Bytes
+        }
+    }
+
+    # Önce boyutları hesapla
+    if ($All) {
+        $items = Get-ChildItem -Path $Path -Force
     }
     else {
-        Write-Host "`nKurulum iptal edildi." -ForegroundColor Yellow
-        exit
+        $items = Get-ChildItem -Path $Path
     }
+    
+    $itemsWithSize = $items | ForEach-Object {
+        if ($_.PSIsContainer) {
+            $size = Get-FolderSize -Path $_.FullName -IncludeHidden $All
+            [PSCustomObject]@{
+                Item = $_
+                Size = $size
+                IsFolder = $true
+            }
+        }
+        else {
+            [PSCustomObject]@{
+                Item = $_
+                Size = $_.Length
+                IsFolder = $false
+            }
+        }
+    }
+
+    # Önce klasörler (büyükten küçüğe), sonra dosyalar (büyükten küçüğe)
+    $sorted = $itemsWithSize | Sort-Object @{Expression={$_.IsFolder}; Descending=$true}, @{Expression={$_.Size}; Descending=$true}
+
+    Write-Host "`nDizin: $((Get-Location).Path)" -ForegroundColor Cyan
+    Write-Host ("="*80) -ForegroundColor Cyan
+    Write-Host ("{0,-8} {1,-50} {2,15}" -f "TIP", "ISIM", "BOYUT") -ForegroundColor Cyan
+    Write-Host ("="*80) -ForegroundColor Cyan
+
+    foreach ($entry in $sorted) {
+        $formattedSize = Format-Size -Bytes $entry.Size
+        if ($entry.IsFolder) {
+            Write-Host ("{0,-8} {1,-50} {2,15}" -f "KLASOR", $entry.Item.Name, $formattedSize) -ForegroundColor Yellow
+        }
+        else {
+            Write-Host ("{0,-8} {1,-50} {2,15}" -f "DOSYA", $entry.Item.Name, $formattedSize) -ForegroundColor Green
+        }
+    }
+    Write-Host ("="*80 + "`n") -ForegroundColor Cyan
 }
-else {
-    # Yeni kurulum
-    Add-Content -Path $PROFILE -Value "`n`n$lssContent"
-    Write-Host "`n✓ lss fonksiyonu başarıyla kuruldu!" -ForegroundColor Green
-}
-
-Write-Host "`n========================================" -ForegroundColor Cyan
-Write-Host "Kurulum tamamlandı!" -ForegroundColor Green
-Write-Host "========================================`n" -ForegroundColor Cyan
-
-Write-Host "Kullanım:" -ForegroundColor Yellow
-Write-Host "  1. PowerShell'i yeniden başlatın veya şunu çalıştırın:" -ForegroundColor White
-Write-Host "     . `$PROFILE" -ForegroundColor Cyan
-Write-Host "`n  2. Herhangi bir klasörde şunu yazın:" -ForegroundColor White
-Write-Host "     lss" -ForegroundColor Cyan
-
-Write-Host "`nProfili şimdi yüklemek ister misiniz? (E/H): " -ForegroundColor Yellow -NoNewline
-$loadNow = Read-Host
-
-if ($loadNow -eq "E" -or $loadNow -eq "e") {
-    . $PROFILE
-    Write-Host "`n✓ Profil yüklendi! Artık 'lss' komutunu kullanabilirsiniz." -ForegroundColor Green
-}
-
-Write-Host "`n"
