@@ -1,6 +1,16 @@
-# PowerShell Folder Size Viewer (lss)
+<div align="center">
 
-Windows PowerShell için klasör ve dosya boyutlarını gösteren gelişmiş `ls` komutu.
+# 🚀 PowerShell Folder Size Viewer (lss)
+
+### Windows PowerShell için klasör boyutlarını gösteren gelişmiş `ls` komutu
+
+[![GitHub stars](https://img.shields.io/github/stars/gitmuhammedalbayrak/powershell-lss?style=social)](https://github.com/gitmuhammedalbayrak/powershell-lss/stargazers)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-blue.svg)](https://github.com/PowerShell/PowerShell)
+
+[English](#english) | [Türkçe](#türkçe)
+
+</div>
 
 ## 🚀 Özellikler
 
