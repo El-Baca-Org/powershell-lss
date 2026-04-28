@@ -22,7 +22,7 @@ if ($profileContent -match "function lss") {
     Write-Host "`nlss fonksiyonu zaten yüklü!" -ForegroundColor Green
     $response = Read-Host "`nGüncellemek ister misiniz? (E/H)"
     
-    if ($response -eq "E" -or $response -eq "e") {
+    if ($response -eq "E") {
         # Eski lss fonksiyonunu kaldır
         $profileContent = $profileContent -replace "(?ms)# PowerShell Profiline.*?^}", ""
         $profileContent = $profileContent.Trim()
@@ -57,7 +57,7 @@ Write-Host "     lss" -ForegroundColor Cyan
 Write-Host "`nProfili şimdi yüklemek ister misiniz? (E/H): " -ForegroundColor Yellow -NoNewline
 $loadNow = Read-Host
 
-if ($loadNow -eq "E" -or $loadNow -eq "e") {
+if ($loadNow -eq "E") {
     . $PROFILE
     Write-Host "`n✓ Profil yüklendi! Artık 'lss' komutunu kullanabilirsiniz." -ForegroundColor Green
 }
