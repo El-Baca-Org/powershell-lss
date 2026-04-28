@@ -12,14 +12,125 @@
 
 </div>
 
+---
+
+<a id="english"></a>
+
+## 🇬🇧 English
+
+## 🚀 Features
+
+- ✅ Calculates **total size** of folders (recursively)
+- ✅ Displays file sizes
+- ✅ Automatic unit conversion (Bytes, KB, MB, GB)
+- ✅ **Sorting by size**: Folders first (largest to smallest), then files (largest to smallest)
+- ✅ Colored output (folders in yellow, files in green) with emojis (📁 / 📄)
+- ✅ Can be used like `ls` in any folder
+- ✅ High-performance stack-based directory traversal to process large trees efficiently
+
+## 📦 Installation
+
+### Automatic Installation (Recommended)
+
+Open PowerShell **as administrator** and run the following command:
+
+```powershell
+iex (Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/gitmuhammedalbayrak/powershell-lss/main/install.ps1')
+```
+
+### Manual Installation
+
+1. Download the `lss.ps1` file
+2. Open your PowerShell profile:
+   ```powershell
+   notepad $PROFILE
+   ```
+3. Paste the contents of `lss.ps1` into your profile
+4. Save and reload the profile:
+   ```powershell
+   . $PROFILE
+   ```
+
+## 💻 Usage
+
+In any folder:
+
+```powershell
+lss
+```
+
+To view another folder:
+
+```powershell
+lss C:\Users\Documents
+lss D:\Projects
+```
+
+To include hidden files and folders:
+
+```powershell
+lss -All
+```
+
+## 📸 Example Output
+
+```
+Dizin: C:\Users\Muhammed
+================================================================================
+TIP      ISIM                                                       BOYUT
+================================================================================
+📁 KLS   .cache                                                     4.13 GB
+📁 KLS   .local                                                     5.66 GB
+📁 KLS   .ollama                                                    4.36 GB
+📁 KLS   Apple                                                     69.42 GB
+📁 KLS   anaconda3                                                  4.47 GB
+📄 DSY   install.ps1                                               21.57 KB
+📄 DSY   oracle-1                                                   3.30 KB
+================================================================================
+```
+
+## 🛠️ Requirements
+
+- Windows 10/11
+- PowerShell 5.1 or higher
+
+## 🔧 Troubleshooting
+
+### Execution Policy Error
+
+If the script fails to run:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+## 🤝 Contributing
+
+Pull requests are welcome! For major changes, please open an issue first.
+
+## 📝 License
+
+MIT License - see the [LICENSE](LICENSE) file for details.
+
+## ⭐ If you like it
+
+Don't forget to give a star if you find the project useful!
+
+---
+
+<a id="türkçe"></a>
+
+## 🇹🇷 Türkçe
+
 ## 🚀 Özellikler
 
 - ✅ Klasörlerin **toplam boyutunu** hesaplar (rekürsif)
 - ✅ Dosya boyutlarını gösterir
 - ✅ Otomatik birim dönüşümü (Bytes, KB, MB, GB)
 - ✅ **Boyuta göre sıralama**: Önce klasörler (büyükten küçüğe), sonra dosyalar (büyükten küçüğe)
-- ✅ Renkli çıktı (klasörler sarı, dosyalar yeşil)
+- ✅ Emojili (📁 / 📄) ve renkli çıktı (klasörler sarı, dosyalar yeşil)
 - ✅ Her klasörde `ls` gibi kullanılabilir
+- ✅ Büyük dizin ağaçlarını hızlıca işlemek için yüksek performanslı stack tabanlı dizin tarama yapısı
 
 ## 📦 Kurulum
 
@@ -28,7 +139,7 @@
 PowerShell'i **yönetici olarak** açın ve şu komutu çalıştırın:
 
 ```powershell
-iex ((New-Object System.Net.WebClient).DownloadString('https://raw.githubusercontent.com/gitmuhammedalbayrak/powershell-lss/main/install.ps1'))
+iex (Invoke-RestMethod -Uri 'https://raw.githubusercontent.com/gitmuhammedalbayrak/powershell-lss/main/install.ps1')
 ```
 
 ### Manuel Kurulum
@@ -59,6 +170,12 @@ lss C:\Users\Documents
 lss D:\Projects
 ```
 
+Gizli dosya ve klasörleri de dahil etmek için:
+
+```powershell
+lss -All
+```
+
 ## 📸 Örnek Çıktı
 
 ```
@@ -66,13 +183,13 @@ Dizin: C:\Users\Muhammed
 ================================================================================
 TIP      ISIM                                                       BOYUT
 ================================================================================
-KLASOR   .cache                                                     4.13 GB
-KLASOR   .local                                                     5.66 GB
-KLASOR   .ollama                                                    4.36 GB
-KLASOR   Apple                                                     69.42 GB
-KLASOR   anaconda3                                                  4.47 GB
-DOSYA    install.ps1                                               21.57 KB
-DOSYA    oracle-1                                                   3.30 KB
+📁 KLS   .cache                                                     4.13 GB
+📁 KLS   .local                                                     5.66 GB
+📁 KLS   .ollama                                                    4.36 GB
+📁 KLS   Apple                                                     69.42 GB
+📁 KLS   anaconda3                                                  4.47 GB
+📄 DSY   install.ps1                                               21.57 KB
+📄 DSY   oracle-1                                                   3.30 KB
 ================================================================================
 ```
 
@@ -102,7 +219,3 @@ MIT License - Detaylar için [LICENSE](LICENSE) dosyasına bakın.
 ## ⭐ Beğendiyseniz
 
 Projeyi yararlı bulduysanız yıldız vermeyi unutmayın!
-
----
-
-**Not:** Bu araç büyük klasörlerde biraz yavaş çalışabilir çünkü tüm alt klasörleri rekürsif olarak tarar.
