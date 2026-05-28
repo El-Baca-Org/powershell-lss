@@ -25,6 +25,7 @@
 - ✅ Automatic unit conversion (Bytes, KB, MB, GB)
 - ✅ **Sorting by size**: Folders first (largest to smallest), then files (largest to smallest)
 - ✅ Colored output (folders in yellow, files in green) with emojis (📁 / 📄)
+- ✅ **Total summary**: Displays directory count, file count, and overall total size at the bottom
 - ✅ Can be used like `ls` in any folder
 - ✅ High-performance stack-based directory traversal to process large trees efficiently
 
@@ -75,18 +76,19 @@ lss -All
 ## 📸 Example Output
 
 ```
-Dizin: C:\Users\Muhammed
+Directory: C:\Users\Muhammed
 ================================================================================
-TIP      ISIM                                                       BOYUT
+TYPE     NAME                                                        SIZE
 ================================================================================
-📁 KLS   .cache                                                     4.13 GB
-📁 KLS   .local                                                     5.66 GB
-📁 KLS   .ollama                                                    4.36 GB
-📁 KLS   Apple                                                     69.42 GB
-📁 KLS   anaconda3                                                  4.47 GB
-📄 DSY   install.ps1                                               21.57 KB
-📄 DSY   oracle-1                                                   3.30 KB
+📁 DIR   .cache                                                     4.13 GB
+📁 DIR   .local                                                     5.66 GB
+📁 DIR   .ollama                                                    4.36 GB
+📁 DIR   Apple                                                     69.42 GB
+📁 DIR   anaconda3                                                  4.47 GB
+📄 FILE  install.ps1                                               21.57 KB
+📄 FILE  oracle-1                                                   3.30 KB
 ================================================================================
+Total: 5 Directories, 2 Files | Total Size: 88.04 GB
 ```
 
 ## 🛠️ Requirements
@@ -129,6 +131,7 @@ Don't forget to give a star if you find the project useful!
 - ✅ Otomatik birim dönüşümü (Bytes, KB, MB, GB)
 - ✅ **Boyuta göre sıralama**: Önce klasörler (büyükten küçüğe), sonra dosyalar (büyükten küçüğe)
 - ✅ Emojili (📁 / 📄) ve renkli çıktı (klasörler sarı, dosyalar yeşil)
+- ✅ **Özet bilgi**: En altta toplam klasör sayısını, dosya sayısını ve genel toplam boyutu gösterir
 - ✅ Her klasörde `ls` gibi kullanılabilir
 - ✅ Büyük dizin ağaçlarını hızlıca işlemek için yüksek performanslı stack tabanlı dizin tarama yapısı
 
@@ -179,18 +182,19 @@ lss -All
 ## 📸 Örnek Çıktı
 
 ```
-Dizin: C:\Users\Muhammed
+Directory: C:\Users\Muhammed
 ================================================================================
-TIP      ISIM                                                       BOYUT
+TYPE     NAME                                                        SIZE
 ================================================================================
-📁 KLS   .cache                                                     4.13 GB
-📁 KLS   .local                                                     5.66 GB
-📁 KLS   .ollama                                                    4.36 GB
-📁 KLS   Apple                                                     69.42 GB
-📁 KLS   anaconda3                                                  4.47 GB
-📄 DSY   install.ps1                                               21.57 KB
-📄 DSY   oracle-1                                                   3.30 KB
+📁 DIR   .cache                                                     4.13 GB
+📁 DIR   .local                                                     5.66 GB
+📁 DIR   .ollama                                                    4.36 GB
+📁 DIR   Apple                                                     69.42 GB
+📁 DIR   anaconda3                                                  4.47 GB
+📄 FILE  install.ps1                                               21.57 KB
+📄 FILE  oracle-1                                                   3.30 KB
 ================================================================================
+Total: 5 Directories, 2 Files | Total Size: 88.04 GB
 ```
 
 ## 🛠️ Gereksinimler

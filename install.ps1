@@ -24,7 +24,7 @@ if ($profileContent -match "function lss") {
     
     if ($response -eq "E") {
         # Eski lss fonksiyonunu kaldır
-        $profileContent = $profileContent -replace "(?ms)# PowerShell Profiline.*?^}", ""
+        $profileContent = $profileContent -replace "(?ms)# PowerShell Profiline.*?^function lss\b.*?^}", ""
         $profileContent = $profileContent.Trim()
         
         # Yeni fonksiyonu ekle
