@@ -55,17 +55,18 @@ function Format-LssSize {
     param(
         [long]$Bytes
     )
+    $culture = [System.Globalization.CultureInfo]::InvariantCulture
     if ($Bytes -ge 1GB) {
-        return "{0:N2} GB" -f ($Bytes / 1GB)
+        return "{0} GB" -f ($Bytes / 1GB).ToString("N2", $culture)
     }
     elseif ($Bytes -ge 1MB) {
-        return "{0:N2} MB" -f ($Bytes / 1MB)
+        return "{0} MB" -f ($Bytes / 1MB).ToString("N2", $culture)
     }
     elseif ($Bytes -ge 1KB) {
-        return "{0:N2} KB" -f ($Bytes / 1KB)
+        return "{0} KB" -f ($Bytes / 1KB).ToString("N2", $culture)
     }
     else {
-        return "{0} Bytes" -f $Bytes
+        return "{0} Bytes" -f $Bytes.ToString($culture)
     }
 }
 
@@ -104,24 +105,36 @@ function lss {
     $resolvedPath = (Resolve-Path -Path $Path -ErrorAction SilentlyContinue).Path
     if (-not $resolvedPath) { $resolvedPath = $Path }
 
-    Write-Host "`nDizin: $resolvedPath" -ForegroundColor Cyan
+    Write-Host "`nDirectory: $resolvedPath" -ForegroundColor Cyan
     Write-Host ("="*80) -ForegroundColor Cyan
-    Write-Host ("{0,-8} {1,-50} {2,15}" -f "TIP", "ISIM", "BOYUT") -ForegroundColor Cyan
+    Write-Host ("{0,-8} {1,-50} {2,15}" -f "TYPE", "NAME", "SIZE") -ForegroundColor Cyan
     Write-Host ("="*80) -ForegroundColor Cyan
+
+    [int]$folderCount = 0
+    [int]$fileCount = 0
+    [long]$totalSize = 0
 
     foreach ($entry in $sorted) {
         $formattedSize = Format-LssSize -Bytes $entry.Size
         $displayName = $entry.Item.Name
+        $totalSize += $entry.Size
+
         if ($displayName.Length -gt 48) {
             $displayName = $displayName.Substring(0, 45) + "..."
         }
 
         if ($entry.IsFolder) {
-            Write-Host ("{0,-8} {1,-50} {2,15}" -f "📁 KLS", $displayName, $formattedSize) -ForegroundColor Yellow
+            $folderCount++
+            Write-Host ("{0,-8} {1,-50} {2,15}" -f "📁 DIR", $displayName, $formattedSize) -ForegroundColor Yellow
         }
         else {
-            Write-Host ("{0,-8} {1,-50} {2,15}" -f "📄 DSY", $displayName, $formattedSize) -ForegroundColor Green
+            $fileCount++
+            Write-Host ("{0,-8} {1,-50} {2,15}" -f "📄 FILE", $displayName, $formattedSize) -ForegroundColor Green
         }
     }
+
+    $formattedTotalSize = Format-LssSize -Bytes $totalSize
+    Write-Host ("="*80) -ForegroundColor Cyan
+    Write-Host ("{0,-8} {1,-50} {2,15}" -f "Σ TOTAL", "$folderCount Folders, $fileCount Files", $formattedTotalSize) -ForegroundColor Cyan
     Write-Host ("="*80 + "`n") -ForegroundColor Cyan
 }
