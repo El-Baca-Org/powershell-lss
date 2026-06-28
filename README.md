@@ -75,17 +75,19 @@ lss -All
 ## 📸 Example Output
 
 ```
-Dizin: C:\Users\Muhammed
+Directory: C:\Users\Muhammed
 ================================================================================
-TIP      ISIM                                                       BOYUT
+TYPE     NAME                                                          SIZE
 ================================================================================
-📁 KLS   .cache                                                     4.13 GB
-📁 KLS   .local                                                     5.66 GB
-📁 KLS   .ollama                                                    4.36 GB
-📁 KLS   Apple                                                     69.42 GB
-📁 KLS   anaconda3                                                  4.47 GB
-📄 DSY   install.ps1                                               21.57 KB
-📄 DSY   oracle-1                                                   3.30 KB
+📁 DIR   .cache                                                     4.13 GB
+📁 DIR   .local                                                     5.66 GB
+📁 DIR   .ollama                                                    4.36 GB
+📁 DIR   Apple                                                     69.42 GB
+📁 DIR   anaconda3                                                  4.47 GB
+📄 FILE  install.ps1                                               21.57 KB
+📄 FILE  oracle-1                                                   3.30 KB
+================================================================================
+Σ TOTAL  5 Folders, 2 Files                                        88.04 GB
 ================================================================================
 ```
 
@@ -179,17 +181,19 @@ lss -All
 ## 📸 Örnek Çıktı
 
 ```
-Dizin: C:\Users\Muhammed
+Directory: C:\Users\Muhammed
 ================================================================================
-TIP      ISIM                                                       BOYUT
+TYPE     NAME                                                          SIZE
 ================================================================================
-📁 KLS   .cache                                                     4.13 GB
-📁 KLS   .local                                                     5.66 GB
-📁 KLS   .ollama                                                    4.36 GB
-📁 KLS   Apple                                                     69.42 GB
-📁 KLS   anaconda3                                                  4.47 GB
-📄 DSY   install.ps1                                               21.57 KB
-📄 DSY   oracle-1                                                   3.30 KB
+📁 DIR   .cache                                                     4.13 GB
+📁 DIR   .local                                                     5.66 GB
+📁 DIR   .ollama                                                    4.36 GB
+📁 DIR   Apple                                                     69.42 GB
+📁 DIR   anaconda3                                                  4.47 GB
+📄 FILE  install.ps1                                               21.57 KB
+📄 FILE  oracle-1                                                   3.30 KB
+================================================================================
+Σ TOTAL  5 Folders, 2 Files                                        88.04 GB
 ================================================================================
 ```
 
